@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduVault — Study Resources</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #c70000;
+  --red-dark: #8b0000;
+  --red-light: #ff2222;
+  --bg: #0d0d0d;
+  --surface: #161616;
+  --surface2: #1e1e1e;
+  --border: rgba(199,0,0,0.18);
+  --text: #f5f5f5;
+  --muted: #888;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Noise texture overlay */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:0.5;
+}
+
+/* ── HEADER ── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,13,13,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--red);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+
+.logo-text span { color: var(--red); }
+
+nav { display: flex; gap: 8px; }
+
+.nav-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.nav-btn.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.nav-btn.ghost:hover { color: var(--white); }
+
+.nav-btn.primary {
+  background: var(--red);
+  color: white;
+}
+
+.nav-btn.primary:hover { background: var(--red-light); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  padding: 90px 40px 70px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(199,0,0,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(199,0,0,0.12);
+  border: 1px solid rgba(199,0,0,0.3);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #ff6666;
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  color: var(--white);
+  margin-bottom: 16px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto 36px;
+  line-height: 1.6;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+/* Search */
+.search-wrap {
+  max-width: 540px;
+  margin: 0 auto;
+  position: relative;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.search-wrap input {
+  width: 100%;
+  padding: 16px 56px 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-wrap input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(199,0,0,0.12);
+}
+
+.search-wrap input::placeholder { color: var(--muted); }
+
+.search-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+/* Stats row */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 20px 40px 50px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  flex-wrap: wrap;
+}
+
+.stat { text-align: center; }
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--red);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── MAIN LAYOUT ── */
+.main {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 0;
+  min-height: calc(100vh - 280px);
+}
+
+/* Sidebar */
+.sidebar {
+  border-right: 1px solid rgba(255,255,255,0.05);
+  padding: 30px 24px;
+}
+
+.sidebar-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.cat-list { display: flex; flex-direction: column; gap: 4px; }
+
+.cat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cat-item:hover { background: var(--surface); color: var(--white); }
+
+.cat-item.active {
+  background: rgba(199,0,0,0.15);
+  color: var(--white);
+}
+
+.cat-item .cat-icon { margin-right: 10px; }
+
+.cat-badge {
+  background: var(--surface2);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.cat-item.active .cat-badge {
+  background: var(--red);
+  color: white;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.05);
+  margin: 20px 0;
+}
+
+/* Upload card in sidebar */
+.upload-card {
+  background: linear-gradient(135deg, rgba(199,0,0,0.2), rgba(139,0,0,0.1));
+  border: 1px solid rgba(199,0,0,0.3);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.upload-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.upload-card p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.upload-dropzone {
+  border: 1.5px dashed rgba(199,0,0,0.4);
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.upload-dropzone:hover {
+  border-color: var(--red);
+  background: rgba(199,0,0,0.05);
+}
+
+.upload-dropzone input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+
+.upload-dropzone .dz-icon { font-size: 24px; margin-bottom: 6px; }
+.upload-dropzone .dz-text { font-size: 0.78rem; color: var(--muted); }
+.upload-dropzone .dz-name { font-size: 0.78rem; color: var(--red); margin-top: 4px; }
+
+.upload-select {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.upload-btn {
+  width: 100%;
+  padding: 11px;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.upload-btn:hover { background: var(--red-light); transform: translateY(-1px); }
+.upload-btn:active { transform: translateY(0); }
+
+/* ── CONTENT AREA ── */
+.content { padding: 30px 32px; }
+
+.content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.content-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.view-toggle { display: flex; gap: 4px; }
+
+.view-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.view-btn.active, .view-btn:hover {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+/* Resource grid */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.resource-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 14px;
+  padding: 20px;
+  transition: all 0.25s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: cardIn 0.4s ease both;
+}
+
+.resource-card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+
+.resource-card:hover {
+  border-color: rgba(199,0,0,0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+
+.resource-card:hover::before { transform: scaleX(1); }
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(199,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.card-tag {
+  background: rgba(199,0,0,0.12);
+  color: #ff8888;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.card-time { font-size: 0.72rem; color: var(--muted); }
+
+.card-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 9px;
+  background: transparent;
+  border: 1px solid rgba(199,0,0,0.3);
+  border-radius: 8px;
+  color: var(--red);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.card-download:hover {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+.empty-state h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; color: var(--text); margin-bottom: 6px; }
+.empty-state p { font-size: 0.85rem; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--surface);
+  border: 1px solid rgba(199,0,0,0.4);
+  border-radius: 12px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  z-index: 999;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { font-size: 18px; }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes cardIn {
+  from { opacity:0; transform:scale(0.95); }
+  to { opacity:1; transform:scale(1); }
+}
+
+/* Mobile */
+@media(max-width: 768px) {
+  header { padding: 0 20px; }
+  .hero { padding: 60px 20px 40px; }
+  .main { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .content { padding: 24px 20px; }
+  .cat-list { flex-direction: row; flex-wrap: wrap; }
+  .cat-item { flex: 1; min-width: 120px; justify-content: center; }
+  .cat-badge { display:none; }
+  .stats { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-icon"><img src="logoe.png"></div>
+    <div class="logo-text">Edu<span>Vault</span></div>
+  </a>
+  <nav>
+    <button class="nav-btn ghost">About</button>
+    <button class="nav-btn ghost">Community</button>
+    <button class="nav-btn primary">+ Upload</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">✦ Free for Students</div>
+  <h1>Your <em>Smart</em> Study<br>Resource Hub</h1>
+  <p>Upload, discover, and download notes, past papers & tutorials — all in one place.</p>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search resources, topics, subjects…">
+    <span class="search-icon">🔍</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num" id="statTotal">0</div>
+    <div class="stat-label">Resources</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statNotes">0</div>
+    <div class="stat-label">Notes</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statPapers">0</div>
+    <div class="stat-label">Past Papers</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statTuts">0</div>
+    <div class="stat-label">Tutorials</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Categories</div>
+    <div class="cat-list">
+      <div class="cat-item active" data-cat="All">
+        <span><span class="cat-icon">📂</span>All Resources</span>
+        <span class="cat-badge" id="badge-All">0</span>
+      </div>
+      <div class="cat-item" data-cat="Notes">
+        <span><span class="cat-icon">📝</span>Notes</span>
+        <span class="cat-badge" id="badge-Notes">0</span>
+      </div>
+      <div class="cat-item" data-cat="Past Papers">
+        <span><span class="cat-icon">📄</span>Past Papers</span>
+        <span class="cat-badge" id="badge-Past Papers">0</span>
+      </div>
+      <div class="cat-item" data-cat="Tutorials">
+        <span><span class="cat-icon">🎓</span>Tutorials</span>
+        <span class="cat-badge" id="badge-Tutorials">0</span>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- UPLOAD -->
+    <div class="upload-card">
+      <h4>📤 Upload Resource</h4>
+      <p>Share your notes and help fellow students succeed.</p>
+
+      <div class="upload-dropzone" id="dropzone">
+        <input type="file" id="fileInput" onchange="handleFileSelect(this)">
+        <div class="dz-icon">📁</div>
+        <div class="dz-text">Click to select file</div>
+        <div class="dz-name" id="fileName"></div>
+      </div>
+
+      <select class="upload-select" id="category">
+        <option>Notes</option>
+        <option>Past Papers</option>
+        <option>Tutorials</option>
+      </select>
+
+      <button class="upload-btn" onclick="uploadFile()">Upload Resource</button>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+    <div class="content-header">
+      <div class="content-title" id="contentTitle">All Resources</div>
+      <div class="view-toggle">
+        <button class="view-btn active" title="Grid view">⊞</button>
+      </div>
+    </div>
+
+    <div class="resource-grid" id="resourceList">
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="empty-icon">📭</div>
+        <h3>No resources yet</h3>
+        <p>Upload the first resource to get started!</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toastMsg">Uploaded successfully!</span>
+</div>
+
+<script>
+let resources = [];
+let activeCategory = 'All';
+
+const catIcons = {
+  'Notes': '📝',
+  'Past Papers': '📄',
+  'Tutorials': '🎓'
+};
+
+function handleFileSelect(input) {
+  const name = input.files[0]?.name || '';
+  document.getElementById('fileName').textContent = name;
+}
+
+function uploadFile() {
+  const fileInput = document.getElementById('fileInput');
+  const category = document.getElementById('category').value;
+
+  if (!fileInput.files.length) {
+    showToast('⚠️', 'Please select a file first.');
+    return;
+  }
+
+  const file = fileInput.files[0];
+  resources.push({
+    name: file.name,
+    category,
+    url: URL.createObjectURL(file),
+    time: new Date().toLocaleDateString()
+  });
+
+  updateStats();
+  displayResources();
+  fileInput.value = '';
+  document.getElementById('fileName').textContent = '';
+  showToast('✅', `"${file.name}" uploaded!`);
+}
+
+function updateStats() {
+  document.getElementById('statTotal').textContent = resources.length;
+  document.getElementById('statNotes').textContent = resources.filter(r => r.category === 'Notes').length;
+  document.getElementById('statPapers').textContent = resources.filter(r => r.category === 'Past Papers').length;
+  document.getElementById('statTuts').textContent = resources.filter(r => r.category === 'Tutorials').length;
+
+  document.getElementById('badge-All').textContent = resources.length;
+  document.getElementById('badge-Notes').textContent = resources.filter(r => r.category === 'Notes').length;
+  document.getElementById('badge-Past Papers').textContent = resources.filter(r => r.category === 'Past Papers').length;
+  document.getElementById('badge-Tutorials').textContent = resources.filter(r => r.category === 'Tutorials').length;
+}
+
+function displayResources(searchTerm = '') {
+  const list = document.getElementById('resourceList');
+  const filtered = resources.filter(r => {
+    const matchCat = activeCategory === 'All' || r.category === activeCategory;
+    const matchSearch = r.name.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchCat && matchSearch;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="empty-icon">🔍</div>
+        <h3>No results found</h3>
+        <p>Try a different search or upload new resources.</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((r, i) => `
+    <div class="resource-card" style="animation-delay:${i * 0.05}s">
+      <div class="card-icon">${catIcons[r.category] || '📄'}</div>
+      <div class="card-title" title="${r.name}">${r.name}</div>
+      <div class="card-meta">
+        <span class="card-tag">${r.category}</span>
+        <span class="card-time">${r.time}</span>
+      </div>
+      <a href="#" class="card-download" onclick="startMonetagDownload('${r.url}', '${r.name}'); return false;">
+        ⬇ Download
+      </a>
+    </div>
+  `).join('');
+}
+
+// Category filter
+document.querySelectorAll('.cat-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.cat-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    activeCategory = item.dataset.cat;
+    document.getElementById('contentTitle').textContent =
+      activeCategory === 'All' ? 'All Resources' : activeCategory;
+    displayResources(document.getElementById('searchInput').value);
+  });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', function() {
+  displayResources(this.value);
+});
+
+
+function startMonetagDownload(fileUrl, fileName) {
+
+    const monetagLink = "https://YOUR-MONETAG-LINK-HERE";
+
+    window.open(monetagLink, "_blank");
+
+    setTimeout(() => {
+        const a = document.createElement("a");
+        a.href = fileUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }, 5000);
+}
+
+
+// Toast
+function showToast(icon, msg) {
+  const toast = document.getElementById('toast');
+  document.querySelector('.toast-icon').textContent = icon;
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
